@@ -13,8 +13,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 # The accelerated frame, `g₀₀`, and the equivalence principle
 
 In units `c = 1`, the frame of acceleration `α` is `t = (1/α + ξ) sinh (α η)`,
-`x = (1/α + ξ) cosh (α η)`. At `ξ = 0` it is the Rindler worldline of `Rindler.time`, `Rindler.space`. The
-Minkowski interval in these coordinates is `−(1 + α ξ)² dη² + dξ²`, so
+`x = (1/α + ξ) cosh (α η)`. At `ξ = 0` it is the Rindler worldline `Rindler.time`,
+`Rindler.space`. The Minkowski interval in these coordinates is `−(1 + α ξ)² dη² + dξ²`, so
 `g₀₀ = −(1 + α ξ)² = −(1 + 2Φ) − Φ²` with `Φ = α ξ`: to first order it is the weak field
 `g₀₀ = −(1 + 2Φ/c²)`, and a static clock at height `ξ` runs at `1 + α ξ`.
 
