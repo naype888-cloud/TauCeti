@@ -574,4 +574,26 @@ theorem geometricGap_pos_of_four_le (d : ℕ) (hd : 4 ≤ d) : 0 < geometricGap 
   unfold geometricGap
   linarith [one_lt_CoherenceConstant_of_four_le d hd]
 
+/-- **The gap is uniform.** There is one `δ > 0` with `δ ≤ geometricGap d` for every `d ≥ 4`:
+the relation never returns to saturation, not even in the limit `d → ∞`. Beyond some `D` the
+gap stays above half of `deltaInf > 0` (`tendsto_CoherenceConstant`, `deltaInf_pos`), and the
+finitely many `d` between `4` and `D` each have a positive gap
+(`geometricGap_pos_of_four_le`). -/
+theorem exists_pos_forall_le_geometricGap :
+    ∃ δ > 0, ∀ d, 4 ≤ d → δ ≤ geometricGap d := by
+  have hInf : 0 < deltaInf := deltaInf_pos
+  obtain ⟨D, hD⟩ := eventually_atTop.1 (tendsto_CoherenceConstant.eventually
+    (lt_mem_nhds (show CoherenceConstantInf - deltaInf / 2 < CoherenceConstantInf by linarith)))
+  obtain ⟨d₀, hd₀, hmin⟩ :=
+    (Finset.Icc 4 (max 4 D)).exists_min_image geometricGap ⟨4, by simp⟩
+  have hd₀pos : 0 < geometricGap d₀ :=
+    geometricGap_pos_of_four_le d₀ (Finset.mem_Icc.1 hd₀).1
+  refine ⟨min (deltaInf / 2) (geometricGap d₀), lt_min (by linarith) hd₀pos, fun d hd => ?_⟩
+  by_cases hdD : d ≤ max 4 D
+  · exact (min_le_right _ _).trans (hmin d (Finset.mem_Icc.2 ⟨hd, hdD⟩))
+  · have h := hD d (by omega)
+    have hgap : deltaInf / 2 ≤ geometricGap d := by
+      unfold geometricGap; unfold deltaInf at h ⊢; linarith
+    exact (min_le_left _ _).trans hgap
+
 end TauCeti.Coherence
